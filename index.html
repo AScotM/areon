@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Areon is an offline, interactive Martian astronomy observatory.">
+    <meta name="color-scheme" content="dark">
+    <title>Areon — Martian Observatory</title>
+    <link rel="stylesheet" href="assets/bootstrap.css">
+    <link rel="stylesheet" href="assets/areon.css">
+    <script defer src="assets/astronomy.js"></script>
+    <script defer src="assets/dashboard.js"></script>
+</head>
+<body>
+    <a class="visually-hidden-focusable skip" href="#main">Skip to observatory</a>
+    <header class="masthead">
+        <div class="container-xxl d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <a class="brand" href="#main" aria-label="Areon home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span><strong>AREON</strong><small>Martian observatory</small></span>
+            </a>
+            <nav aria-label="Observatory" class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#orbit">Orbit</a>
+                <a href="#outlook">Ephemeris</a>
+                <a href="#atlas">Surface atlas</a>
+            </nav>
+            <span class="local-status"><span aria-hidden="true"></span> Local computation</span>
+        </div>
+    </header>
+
+    <main id="main" class="container-xxl">
+        <noscript><p class="notice">JavaScript is required to calculate Mars time and orbital geometry. The atlas and references remain available.</p></noscript>
+        <section id="overview" aria-labelledby="overview-title" class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Solar system / Mars</p>
+                <h1 id="overview-title">The red planet.</h1>
+                <p class="hero-description">Observe the rhythm of Mars: its solar time, seasons and changing geometry relative to Earth.</p>
+                <div class="clock-card">
+                    <div class="d-flex align-items-center justify-content-between gap-3">
+                        <span class="eyebrow">Mars coordinated time</span>
+                        <span id="mode-label" class="mode-label">LIVE</span>
+                    </div>
+                    <div class="clock-value" id="mtc">--:--:--</div>
+                    <div class="clock-foot"><span>Prime meridian / MTC</span><span id="utc-label">— UTC</span></div>
+                </div>
+                <div class="hero-facts">
+                    <div><small>Mars Sol Date</small><strong id="msd">—</strong></div>
+                    <div><small>Solar longitude</small><strong id="ls">—</strong></div>
+                    <div><small>Northern season</small><strong id="north-season">—</strong></div>
+                </div>
+            </div>
+            <figure class="planet-figure">
+                <div class="planet-stage">
+                    <div class="planet-ring ring-outer"></div>
+                    <div class="planet-ring ring-inner"></div>
+                    <img src="assets/globe.jpg" width="1024" height="1024" alt="Viking Orbiter global mosaic of Mars, with a bright north polar cap and Valles Marineris below centre.">
+                </div>
+                <figcaption>Viking Orbiter mosaic · PIA00407 · NASA/JPL/USGS<br><span>Archival surface view — not a live telescope image</span></figcaption>
+            </figure>
+        </section>
+
+        <section class="timebar" aria-labelledby="time-title">
+            <div>
+                <h2 id="time-title">Observation epoch</h2>
+                <p id="epoch-status" class="muted small mb-0">Following your system clock in UTC.</p>
+            </div>
+            <div class="epoch-controls">
+                <button class="btn instrument-btn" type="button" id="previous-day" aria-label="Go back one day">−1 day</button>
+                <label class="date-field">
+                    <span class="visually-hidden">Observation date and time in UTC</span>
+                    <input type="datetime-local" id="epoch" class="form-control" min="1972-01-01T00:00" max="2047-12-31T23:59" step="60" required>
+                </label>
+                <button class="btn instrument-btn" type="button" id="next-day" aria-label="Go forward one day">+1 day</button>
+                <button class="btn primary-btn" type="button" id="live">Now / UTC</button>
+            </div>
+            <p id="epoch-error" role="alert" class="error mb-0" hidden></p>
+        </section>
+
+        <section class="metrics" aria-label="Observation measurements">
+            <article class="metric">
+                <span class="metric-label">Earth–Mars distance</span>
+                <strong id="distance">—</strong>
+                <small id="distance-au">— AU</small>
+            </article>
+            <article class="metric">
+                <span class="metric-label">Apparent diameter</span>
+                <strong id="diameter">—</strong>
+                <small>Arcseconds (″)</small>
+            </article>
+            <article class="metric">
+                <span class="metric-label">Illuminated disk</span>
+                <strong id="illumination">—</strong>
+                <small id="phase-angle">Phase angle —</small>
+            </article>
+            <article class="metric">
+                <span class="metric-label">One-way light time</span>
+                <strong id="light-time">—</strong>
+                <small>Earth to Mars · minutes</small>
+            </article>
+        </section>
+
+        <section id="orbit" class="section-block" aria-labelledby="orbit-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">Planetary geometry</p><h2 id="orbit-title">Earth and Mars</h2></div>
+                <p class="muted">J2000 ecliptic projection · approximate positions</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <article class="instrument orbit-panel">
+                        <div class="panel-top">
+                            <h3>Heliocentric orbits</h3>
+                            <span class="muted small">Distances to scale</span>
+                        </div>
+                        <canvas id="orbit-canvas" width="760" height="510" role="img" aria-label="Heliocentric orbit diagram for Earth and Mars. The numeric measurements below contain the corresponding values."></canvas>
+                        <div class="orbit-legend">
+                            <span><i class="swatch sun"></i>Sun</span>
+                            <span><i class="swatch earth"></i>Earth</span>
+                            <span><i class="swatch mars"></i>Mars</span>
+                            <span><i class="swatch baseline"></i>Earth–Mars</span>
+                        </div>
+                        <dl class="orbit-values mb-0">
+                            <div><dt>Mars–Sun</dt><dd id="sun-distance">—</dd></div>
+                            <div><dt>Solar elongation</dt><dd id="elongation">—</dd></div>
+                            <div><dt>Distance trend</dt><dd id="trend">—</dd></div>
+                        </dl>
+                    </article>
+                </div>
+                <div class="col-lg-5">
+                    <article class="instrument season-panel">
+                        <div class="panel-top"><h3>Martian season</h3><span class="muted small">North / South</span></div>
+                        <canvas id="season-canvas" width="480" height="360" role="img" aria-label="Mars solar longitude, displayed on a four-season circular scale."></canvas>
+                        <div class="season-summary">
+                            <div><span>Northern hemisphere</span><strong id="season-north">—</strong></div>
+                            <div><span>Southern hemisphere</span><strong id="season-south">—</strong></div>
+                        </div>
+                        <div class="line-item"><span>Subsolar latitude</span><strong id="subsolar">—</strong></div>
+                        <p class="muted small mb-0">Solar longitude (Lₛ) is measured from the northern spring equinox. Equal angle sectors do not imply equal seasonal duration.</p>
+                    </article>
+                </div>
+            </div>
+            <div class="row g-3 mt-0">
+                <div class="col-lg-7">
+                    <article class="instrument opposition-panel">
+                        <div class="panel-top"><h3>Next opposition</h3><span class="muted small">Estimated</span></div>
+                        <p id="opposition-date" class="opposition-date">Calculating…</p>
+                        <div class="d-flex gap-3 flex-wrap align-items-end">
+                            <div><strong id="opposition-count" class="opposition-count">—</strong><span class="muted"> Earth days away</span></div>
+                            <button id="jump-opposition" class="btn instrument-btn ms-lg-auto" disabled>Explore opposition</button>
+                        </div>
+                        <p class="muted small mt-3 mb-0">When Mars and the Sun occupy opposite ecliptic longitudes as viewed from Earth. Not necessarily the closest approach.</p>
+                    </article>
+                </div>
+                <div class="col-lg-5">
+                    <article class="instrument local-panel">
+                        <div class="panel-top"><h3>Surface time</h3><span class="muted small">East longitude</span></div>
+                        <label for="longitude" class="small muted">Longitude (−180° to +180°)</label>
+                        <div class="input-group mt-1">
+                            <input id="longitude" type="number" step="0.01" min="-180" max="180" value="0" class="form-control">
+                            <select id="location" class="form-select" aria-label="Choose a Mars longitude">
+                                <option value="custom">Custom</option>
+                                <option value="0" selected>Airy-0</option>
+                                <option value="-133.8">Olympus Mons</option>
+                                <option value="-70">Valles Marineris</option>
+                            </select>
+                        </div>
+                        <p id="longitude-error" class="error small mt-2 mb-0" role="alert" hidden>Enter a longitude between −180° and +180°.</p>
+                        <dl class="local-values mb-0">
+                            <div><dt>Mean solar time</dt><dd id="lmst">—</dd></div>
+                            <div><dt>True solar time</dt><dd id="ltst">—</dd></div>
+                        </dl>
+                        <p class="muted small mb-0">True solar time corrects the mean clock for Mars's eccentric orbit and axial tilt.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="outlook" class="section-block" aria-labelledby="outlook-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">Ephemeris</p><h2 id="outlook-title">Seven-day outlook</h2></div>
+                <div class="d-flex gap-2">
+                    <button class="btn instrument-btn" id="export-csv" type="button">Export CSV</button>
+                    <button class="btn instrument-btn" id="export-json" type="button">Export JSON</button>
+                </div>
+            </div>
+            <article class="instrument outlook-panel">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <caption class="visually-hidden">Daily geometric estimates at the observation time of day, in UTC.</caption>
+                        <thead><tr><th scope="col">Date (UTC)</th><th scope="col">Distance (AU)</th><th scope="col">Disk (″)</th><th scope="col">Lit (%)</th><th scope="col">Lₛ (°)</th><th scope="col">MTC</th></tr></thead>
+                        <tbody id="outlook-rows"></tbody>
+                    </table>
+                </div>
+                <p class="muted small mb-0 mt-3">Calculated at 24-hour Earth intervals from the selected epoch. Values are geometric estimates, not mission-grade ephemerides.</p>
+            </article>
+        </section>
+
+        <section id="atlas" class="section-block" aria-labelledby="atlas-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">Surface geology</p><h2 id="atlas-title">A world in detail</h2></div>
+                <p class="muted">NASA planetary imagery · archival</p>
+            </div>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <article class="atlas-card">
+                        <img src="assets/olympus.jpg" alt="Mars Global Surveyor colour photograph showing Olympus Mons and its summit." width="489" height="1024" loading="lazy" class="olympus-img">
+                        <div class="atlas-copy">
+                            <h3>Olympus Mons</h3>
+                            <p>A giant shield volcano over 20 kilometres above the Martian reference level.</p>
+                            <a href="https://science.nasa.gov/photojournal/olympus-mons-1998-color/" target="_blank" rel="noopener noreferrer">PIA01476 · NASA/JPL/MSSS ↗</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="atlas-card">
+                        <img src="assets/valles.jpg" alt="Colour Viking mosaic showing the vast, branching Valles Marineris canyon system." width="1023" height="363" loading="lazy">
+                        <div class="atlas-copy">
+                            <h3>Valles Marineris</h3>
+                            <p>An immense canyon system stretching roughly 4,000 kilometres across Mars.</p>
+                            <a href="https://science.nasa.gov/photojournal/valles-marineris/" target="_blank" rel="noopener noreferrer">PIA00422 · NASA/JPL/USGS ↗</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col-md-4">
+                    <article class="atlas-card">
+                        <img src="assets/polar.jpg" alt="Mars Global Surveyor view of the bright north polar water-ice cap and dark surrounding dunes." loading="lazy">
+                        <div class="atlas-copy">
+                            <h3>North polar cap</h3>
+                            <p>Residual water ice persists through northern summer, surrounded by dark dunes.</p>
+                            <a href="https://science.nasa.gov/photojournal/the-martian-north-polar-cap-in-summer/" target="_blank" rel="noopener noreferrer">PIA02800 · NASA/JPL/MSSS ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+        <section class="section-block planetary-facts" aria-label="Mars reference facts">
+            <div><span>Mean radius</span><strong>3,389.5 km</strong></div>
+            <div><span>Mean solar day</span><strong>24h 39m 35s</strong></div>
+            <div><span>Orbital period</span><strong>687 Earth days</strong></div>
+            <div><span>Moons</span><strong>Phobos · Deimos</strong></div>
+        </section>
+    </main>
+    <footer>
+        <div class="container-xxl footer-inner">
+            <div><strong>AREON</strong><span>v1.0.0 · GPLv3+</span></div>
+            <div class="footer-links">
+                <a href="https://www.giss.nasa.gov/tools/mars24/help/algorithm.html" target="_blank" rel="noopener noreferrer">NASA Mars24</a>
+                <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" target="_blank" rel="noopener noreferrer">JPL orbital model</a>
+                <a href="https://science.nasa.gov/mars/facts/" target="_blank" rel="noopener noreferrer">Mars facts</a>
+                <a href="SCIENCE.md">Method &amp; limitations</a>
+                <a href="LICENSE">License</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
