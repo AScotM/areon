@@ -1,0 +1,165 @@
+/* Areon theme | SPDX-License-Identifier: GPL-3.0-or-later */
+:root {
+    --ink: #0e0d0e;
+    --panel: #171415;
+    --panel-raised: #201918;
+    --line: #382c2a;
+    --text: #f0e5db;
+    --muted: #b6a49a;
+    --copper: #db9b74;
+    --amber: #f1c394;
+    --earth: #77a6ba;
+    --bs-body-bg: var(--ink);
+    --bs-body-color: var(--text);
+    --bs-border-color: var(--line);
+    --bs-body-font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --bs-link-color: var(--copper);
+    --bs-link-hover-color: var(--amber);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+body { margin: 0; min-width: 320px; background: var(--ink); color: var(--text); }
+a { color: var(--copper); text-underline-offset: 3px; }
+a:hover { color: var(--amber); }
+button, input, select { font: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.skip { position: absolute; z-index: 20; background: var(--ink); padding: 8px; }
+.container-xxl { max-width: 1380px; padding-left: 32px; padding-right: 32px; }
+.masthead { padding: 20px 0; border-bottom: 1px solid var(--line); background: #100e0f; }
+.brand { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+.brand strong { display: block; font-size: 19px; letter-spacing: 0.26em; font-weight: 650; }
+.brand small { display: block; color: var(--muted); font-size: 11px; }
+.brand-mark { width: 35px; height: 35px; border: 1px solid #a87b60; border-radius: 50%; position: relative; }
+.brand-mark::after { content: ""; position: absolute; inset: 5px; background: #c97a50; border-radius: 50%; box-shadow: inset -7px -1px 9px #663720; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 28px; }
+.nav-links a { font-size: 13px; font-weight: 500; text-decoration: none; color: var(--muted); }
+.nav-links a:hover { color: var(--amber); }
+.local-status { color: var(--muted); font-size: 12px; display: flex; gap: 7px; align-items: center; }
+.local-status span { width: 7px; height: 7px; border-radius: 50%; background: #a7ba9b; }
+.hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: 50px 0 34px; }
+.hero-copy { z-index: 1; }
+.eyebrow { color: var(--copper); text-transform: uppercase; letter-spacing: 0.14em; font-size: 11px; font-weight: 650; margin-bottom: 12px; }
+h1 { font-size: clamp(44px, 5vw, 78px); font-weight: 500; letter-spacing: -0.062em; line-height: 1; margin: 0 0 18px; }
+.hero-description { font-size: 17px; color: var(--muted); max-width: 480px; line-height: 1.65; margin-bottom: 27px; }
+.clock-card { padding: 21px 24px; max-width: 580px; border: 1px solid #634735; background: linear-gradient(125deg,#221917,#171415); border-radius: 12px; }
+.clock-card .eyebrow { margin-bottom: 0; }
+.mode-label { color: #b9c9ae; font-size: 10px; letter-spacing: 0.13em; font-weight: 700; border: 1px solid #455343; padding: 4px 8px; border-radius: 3px; }
+.mode-label.fixed { color: var(--amber); border-color: #78563b; }
+.clock-value { color: var(--amber); font-size: clamp(41px, 5.2vw, 70px); letter-spacing: -0.055em; font-variant-numeric: tabular-nums; line-height: 1.18; font-weight: 430; margin: 8px 0 12px; }
+.clock-foot { color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; }
+.hero-facts { margin-top: 22px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; max-width: 580px; }
+.hero-facts small, .planetary-facts span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+.hero-facts strong { font-size: 22px; font-weight: 510; color: var(--text); font-variant-numeric: tabular-nums; }
+.planet-figure { margin: 0; text-align: center; min-width: 0; }
+.planet-stage { width: min(100%, 495px); aspect-ratio: 1; margin: auto; position: relative; display: grid; place-items: center; }
+.planet-stage img { display: block; width: 78%; height: auto; max-width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: 0 0 48px #b75a1936; }
+.planet-ring { position: absolute; border: 1px solid #5e4030; border-radius: 50%; pointer-events: none; }
+.ring-inner { inset: 6%; opacity: .65; }
+.ring-outer { inset: 0; border-style: dashed; opacity: .45; }
+.planet-figure figcaption { color: var(--muted); font-size: 11px; line-height: 1.6; margin-top: 8px; }
+.planet-figure figcaption span { color: #9a887f; }
+.timebar { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 17px 20px; flex-wrap: wrap; }
+.timebar h2 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.epoch-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.date-field { flex: 1 1 190px; }
+.form-control, .form-select { background-color: #100e0f; border-color: #54413a; color: var(--text); font-size: 13px; min-height: 39px; }
+.form-control:focus, .form-select:focus { background: #151112; color: var(--text); border-color: var(--copper); box-shadow: 0 0 0 3px #db9b7425; }
+.instrument-btn, .primary-btn { min-height: 39px; padding: 8px 12px; white-space: nowrap; border: 1px solid #634735; border-radius: 6px; font-size: 12px; color: var(--amber); background: #251b18; }
+.instrument-btn:hover, .instrument-btn:focus-visible { color: #fff0dc; background: #3e291e; border-color: var(--copper); }
+.primary-btn { color: #1a100c; background: var(--copper); font-weight: 650; }
+.primary-btn:hover { background: var(--amber); color: #1a100c; }
+.error { color: #ffc0af; font-size: 13px; }
+.muted { color: var(--muted); }
+.metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; margin: 16px 0 45px; }
+.metric { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 17px 20px; display: flex; flex-direction: column; min-width: 0; }
+.metric-label { color: var(--muted); font-size: 12px; }
+.metric strong { font-size: clamp(24px, 2.8vw, 38px); line-height: 1.2; letter-spacing: -.04em; font-weight: 500; margin: 8px 0; color: var(--amber); font-variant-numeric: tabular-nums; }
+.metric small { color: var(--muted); font-size: 12px; }
+.section-block { margin: 48px 0; }
+.section-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.section-heading .eyebrow { margin-bottom: 7px; }
+.section-heading h2 { margin: 0; font-size: clamp(26px,3vw,39px); letter-spacing: -.04em; font-weight: 500; }
+.section-heading > p { font-size: 12px; margin: 0; }
+.instrument { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; height: 100%; padding: 20px; }
+.panel-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+h3 { font-weight: 560; font-size: 17px; margin: 0; }
+canvas { display: block; width: 100%; height: auto; }
+#orbit-canvas { max-height: 425px; margin: 8px auto; }
+#season-canvas { max-height: 330px; margin: 8px auto; }
+.orbit-legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--muted); justify-content: center; padding-bottom: 17px; }
+.orbit-legend > span { display: inline-flex; gap: 6px; align-items: center; }
+.swatch { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.sun { background: var(--amber); } .earth { background: var(--earth); } .mars { background: var(--copper); }
+.baseline { background: transparent; border-top: 1px dashed var(--amber); width: 15px; height: 0; border-radius: 0; }
+.orbit-values { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; border-top: 1px solid var(--line); padding-top: 15px; }
+dt { color: var(--muted); font-size: 12px; font-weight: 400; } dd { color: var(--text); font-size: 17px; font-weight: 540; margin: 5px 0 0; }
+.season-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+.season-summary span { display: block; color: var(--muted); font-size: 12px; }
+.season-summary strong { display: block; margin-top: 4px; font-weight: 500; color: var(--amber); font-size: 21px; }
+.line-item { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 12px 0; font-size: 13px; color: var(--muted); }
+.line-item strong { color: var(--text); font-weight: 500; }
+.opposition-date { font-size: 25px; letter-spacing: -.025em; color: var(--amber); margin: 14px 0 4px; font-weight: 500; }
+.opposition-count { font-size: 32px; line-height: 1; font-weight: 500; color: var(--text); }
+.local-panel label { margin-top: 13px; }
+.local-values { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0; }
+.local-values dd { font-size: 23px; color: var(--amber); font-variant-numeric: tabular-nums; }
+.outlook-panel { padding: 10px 20px 17px; height: auto; }
+.table { --bs-table-bg: transparent; --bs-table-color: var(--text); --bs-table-border-color: var(--line); font-variant-numeric: tabular-nums; min-width: 600px; }
+.table th { color: var(--muted); font-size: 12px; font-weight: 550; white-space: nowrap; }
+.table td { font-size: 14px; padding-block: 12px; }
+.table tr:last-child td { border-bottom: 0; }
+.table tr:first-child td { color: var(--amber); }
+.atlas-card { height: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--panel); }
+.atlas-card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #100e0f; }
+.atlas-card .olympus-img { object-position: 50% 35%; }
+.atlas-copy { padding: 18px; }
+.atlas-copy h3 { margin-bottom: 9px; }
+.atlas-copy p { font-size: 14px; line-height: 1.6; color: var(--muted); margin: 0 0 14px; }
+.atlas-copy a { font-size: 11px; }
+.planetary-facts { border-block: 1px solid var(--line); padding: 20px 0; display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+.planetary-facts strong { font-weight: 530; font-size: 17px; color: var(--text); }
+footer { border-top: 1px solid var(--line); background: #100e0f; padding: 24px 0; }
+.footer-inner, .footer-links { display: flex; align-items: center; gap: 18px; justify-content: space-between; flex-wrap: wrap; }
+.footer-inner > div:first-child { display: flex; align-items: center; gap: 12px; }
+footer strong { letter-spacing: .18em; font-size: 13px; }
+footer span, footer a { font-size: 12px; color: var(--muted); }
+.notice { padding: 12px; border: 1px solid #74513b; color: var(--amber); margin-top: 20px; }
+@media (max-width: 991px) {
+    .hero { gap: 16px; }
+    .local-status { display: none; }
+    .nav-links { gap: 18px; }
+    .metric { padding: 13px; }
+}
+@media (max-width: 767px) {
+    .container-xxl { padding-left: 18px; padding-right: 18px; }
+    .masthead { padding: 14px 0; }
+    .nav-links { width: 100%; gap: 18px; }
+    .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 30px; gap: 18px; }
+    .hero-copy { order: 0; }
+    .planet-figure { order: -1; }
+    .planet-stage { max-width: 270px; }
+    .hero-description { margin-bottom: 20px; }
+    .clock-card { padding: 18px; max-width: none; }
+    .hero-facts { max-width: none; gap: 7px; }
+    .hero-facts strong { font-size: 18px; }
+    .timebar { padding: 14px; }
+    .epoch-controls { width: 100%; }
+    .date-field { flex-basis: 100%; order: -1; }
+    .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); margin-bottom: 30px; }
+    .section-block { margin: 35px 0; }
+    .instrument { padding: 15px; }
+    .planetary-facts { grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .atlas-card img { height: 240px; }
+}
+@media (max-width: 380px) {
+    .nav-links { gap: 13px; }
+    .nav-links a { font-size: 12px; }
+    .hero-facts strong { font-size: 16px; }
+    .orbit-values { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+/* Maintain chart projection proportions at wide and narrow viewport sizes. */
+#orbit-canvas { max-width: 633px; max-height: none; }
+#season-canvas { max-width: 440px; max-height: none; }
